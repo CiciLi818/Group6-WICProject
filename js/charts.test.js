@@ -15,5 +15,6 @@ function runChartTests() {
  test('empty filtered range remains empty',()=>equal(model(entries,{start:'2026-12-01'}).count,0));
  test('sorting does not mutate stored entries',()=>{const copy=[entries[2],entries[0]];model(copy);equal(copy[0].entryDate,'2026-11-04');});
  test('consecutive dates connect across month boundaries',()=>equal(model([row('2026-10-31',1),row('2026-11-01',2)]).segments.length,1));
+ test('omitted pain is not counted as zero',()=>{const m=model([row('2026-11-01',null,['headache']),row('2026-11-02',4)]);equal([m.count,m.painCount,m.average],[2,1,4]);});
  return results;
 }

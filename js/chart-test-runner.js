@@ -1,0 +1,1 @@
+const results=runChartTests();document.querySelector('#summary').textContent=results.filter(r=>r.pass).length+' / '+results.length+' passed';results.forEach(r=>{const li=document.createElement('li');li.textContent=(r.pass?'PASS: ':'FAIL: ')+r.name+(r.error?' — '+r.error:'');document.querySelector('#results').append(li);});
